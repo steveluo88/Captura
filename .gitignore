@@ -19,4 +19,5 @@ TestResults/
 
 /temp/
 /dist/
+/work/
 *.pfx
