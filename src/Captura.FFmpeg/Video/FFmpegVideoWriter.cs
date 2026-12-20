@@ -79,6 +79,10 @@ namespace Captura.FFmpeg
 
             if (Args.AudioProvider != null)
             {
+                // x264 缓冲视频帧时可能阻塞交错写入的音频管道，导致录制停止推进。
+                if (Args.VideoCodec is X264VideoCodec)
+                    output.AddArg("tune", "zerolatency");
+
                 var audioPipeName = GetPipeName();
 
                 argsBuilder.AddInputPipe(audioPipeName)
