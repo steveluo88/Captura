@@ -18,6 +18,11 @@ namespace Captura.ViewModels
             RecordingModel RecordingModel,
             AudioSourceViewModel AudioSourceViewModel)
         {
+            IsWindowMode = VideoSourcesViewModel
+                .ObserveProperty(M => M.SelectedVideoSourceKind)
+                .Select(M => M is WindowSourceProvider)
+                .ToReadOnlyReactivePropertySlim();
+
             IsRegionMode = VideoSourcesViewModel
                 .ObserveProperty(M => M.SelectedVideoSourceKind)
                 .Select(M => M is RegionSourceProvider)
@@ -147,6 +152,8 @@ namespace Captura.ViewModels
         public IReadOnlyReactiveProperty<bool> IsNotAudioOrStepsMode { get; }
 
         public IReadOnlyReactiveProperty<bool> IsRegionMode { get; }
+
+        public IReadOnlyReactiveProperty<bool> IsWindowMode { get; }
 
         public IReadOnlyReactiveProperty<bool> IsAudioMode { get; }
 

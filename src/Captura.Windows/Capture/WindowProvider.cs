@@ -17,13 +17,13 @@ namespace Captura.Video
         readonly IntPtr _hdcSrc;
         readonly ITargetDeviceContext _dcTarget;
 
-        static Func<Point, Point> GetTransformer(IWindow Window)
+        internal static Func<Point, Point> GetTransformer(IWindow Window, Size initialSize)
         {
-            var initialSize = Window.Rectangle.Even().Size;
-
             return P =>
             {
                 var rect = Window.Rectangle;
+                if (rect.Width <= 0 || rect.Height <= 0)
+                    return Point.Empty;
                 
                 var ratio = Math.Min((float)initialSize.Width / rect.Width, (float)initialSize.Height / rect.Height);
 
@@ -43,7 +43,7 @@ namespace Captura.Video
             Width = size.Width;
             Height = size.Height;
 
-            PointTransform = GetTransformer(Window);
+            PointTransform = GetTransformer(Window, size);
 
             _hdcSrc = User32.GetDC(IntPtr.Zero);
 

@@ -97,6 +97,13 @@ namespace Captura.Windows
 
         public IImageProvider GetWindowProvider(IWindow Window, bool IncludeCursor)
         {
+            if (Window == null)
+                throw new ArgumentNullException(nameof(Window));
+
+            // 后台捕获失败时不能自动切回桌面取图，否则会录到遮挡窗口。
+            if (ServiceProvider.Get<WindowsSettings>().CaptureWindowInBackground)
+                return new GraphicsCaptureWindowProvider(Window, _previewWindow, IncludeCursor);
+
             return new WindowProvider(Window, _previewWindow, IncludeCursor);
         }
 

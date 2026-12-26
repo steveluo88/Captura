@@ -44,6 +44,20 @@
                 </Border>
             </DockPanel>
 
+            <StackPanel Margin="0,0,0,6"
+                        Visibility="{Binding ViewConditions.IsWindowMode.Value, Source={StaticResource ServiceLocator}, Converter={StaticResource BoolToVisibilityConverter}}">
+                <CheckBox x:Name="BackgroundCapture"
+                          IsEnabled="{Binding ViewConditions.IsEnabled.Value, Source={StaticResource ServiceLocator}}"
+                          IsChecked="{Binding Settings.WindowsSettings.CaptureWindowInBackground, Mode=TwoWay}"
+                          Content="{Binding BackgroundWindowCapture, Source={StaticResource Loc}, Mode=OneWay}"/>
+                <TextBlock Margin="22,2,0,0" TextWrapping="Wrap" Opacity="0.82"
+                           Visibility="{Binding IsChecked, ElementName=BackgroundCapture, Converter={StaticResource BoolToVisibilityConverter}}"
+                           Text="{Binding BackgroundWindowHint, Source={StaticResource Loc}, Mode=OneWay}"/>
+                <TextBlock Margin="22,2,0,0" TextWrapping="Wrap" Opacity="0.82"
+                           Visibility="{Binding IsChecked, ElementName=BackgroundCapture, Converter={StaticResource NegatingConverter}}"
+                           Text="{Binding TraditionalWindowHint, Source={StaticResource Loc}, Mode=OneWay}"/>
+            </StackPanel>
+
             <DockPanel Visibility="{Binding ViewConditions.IsRegionMode.Value, Source={StaticResource ServiceLocator}, Converter={StaticResource BoolToVisibilityConverter}}">
                 <DockPanel DockPanel.Dock="Right">
                     <DockPanel DockPanel.Dock="Top">

@@ -965,6 +965,30 @@ namespace Captura.Loc
             set => Set(value);
         }
 
+        public string BackgroundWindowCapture
+        {
+            get => Get();
+            set => Set(value);
+        }
+
+        public string BackgroundWindowHint
+        {
+            get => Get();
+            set => Set(value);
+        }
+
+        public string BackgroundWindowFailed
+        {
+            get => Get();
+            set => Set(value);
+        }
+
+        public string TraditionalWindowHint
+        {
+            get => Get();
+            set => Set(value);
+        }
+
         public string WindowScreenShotTransparency
         {
             get => Get();

@@ -50,6 +50,44 @@ namespace Captura.Tests
         }
 
         [Fact]
+        public void BackgroundCaptureDoesNotRecordDesktopAfterWindowClosed()
+        {
+            var settings = _moq.GetService<Settings>().WindowsSettings;
+            Assert.True(settings.CaptureWindowInBackground);
+
+            var window = new Mock<IWindow>();
+            window.SetupGet(w => w.IsAlive).Returns(false);
+            var platform = _moq.GetService<IPlatformServices>();
+
+            Assert.Throws<WindowClosedException>(() => platform.GetWindowProvider(window.Object, false));
+        }
+
+        [Fact]
+        public void TraditionalWindowCaptureKeepsEvenDimensions()
+        {
+            var settings = _moq.GetService<Settings>().WindowsSettings;
+            var background = settings.CaptureWindowInBackground;
+            var useGdi = settings.UseGdi;
+            try
+            {
+                settings.CaptureWindowInBackground = false;
+                settings.UseGdi = true;
+                var window = new Mock<IWindow>();
+                window.SetupGet(w => w.Rectangle).Returns(new Rectangle(10, 10, 253, 147));
+
+                using var provider = _moq.GetService<IPlatformServices>().GetWindowProvider(window.Object, false);
+                Assert.Equal(252, provider.Width);
+                Assert.Equal(146, provider.Height);
+                Assert.Equal(new Point(0, 0), provider.PointTransform(new Point(10, 10)));
+            }
+            finally
+            {
+                settings.CaptureWindowInBackground = background;
+                settings.UseGdi = useGdi;
+            }
+        }
+
+        [Fact]
         public void RegionImageSize()
         {
             var rect = new Rectangle(0, 0, 100, 100);

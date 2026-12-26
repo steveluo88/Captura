@@ -155,6 +155,10 @@
   "WebCamView": "摄像头视图",
   "Website": "网站",
   "Window": "窗口",
+  "BackgroundWindowCapture": "后台窗口捕获",
+  "BackgroundWindowHint": "画面只取自选定窗口。可以遮挡，请勿最小化。",
+  "BackgroundWindowFailed": "无法捕获此窗口。请先还原窗口，或取消勾选“后台窗口捕获”使用传统模式。",
+  "TraditionalWindowHint": "传统模式会录下盖在窗口上的其他内容。",
   "WindowScreenShotTransparency": "",
   "Yes": "是"
 }

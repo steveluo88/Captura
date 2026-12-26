@@ -71,6 +71,7 @@ namespace Captura
             _settings.Clicks = dummySettings.Clicks;
             _settings.Keystrokes = dummySettings.Keystrokes;
             _settings.Elapsed = dummySettings.Elapsed;
+            _settings.WindowsSettings.CaptureWindowInBackground = dummySettings.WindowsSettings.CaptureWindowInBackground;
 
             // Output Folder
             _settings.OutPath = dummySettings.OutPath;

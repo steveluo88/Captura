@@ -155,6 +155,10 @@
   "WebCamView": "WebCam View",
   "Website": "Website",
   "Window": "Window",
+  "BackgroundWindowCapture": "Capture window in the background",
+  "BackgroundWindowHint": "You can cover the selected window. Keep it open without minimizing it.",
+  "BackgroundWindowFailed": "Could not capture this window. Restore it or turn off background window capture to use traditional mode.",
+  "TraditionalWindowHint": "Traditional mode also records anything covering the window.",
   "WindowScreenShotTransparency": "ScreenShots in Window mode should be Transparent",
   "Yes": "Yes"
 }

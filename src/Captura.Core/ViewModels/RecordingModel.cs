@@ -130,7 +130,9 @@ namespace Captura.ViewModels
             }
             catch (Exception e)
             {
-                _messageProvider.ShowException(e, Loc.ErrorOccurred);
+                var backgroundWindow = RecordingParams.VideoSourceKind is WindowSourceProvider
+                    && Settings.WindowsSettings.CaptureWindowInBackground;
+                _messageProvider.ShowException(e, backgroundWindow ? Loc.BackgroundWindowFailed : Loc.ErrorOccurred);
 
                 return false;
             }

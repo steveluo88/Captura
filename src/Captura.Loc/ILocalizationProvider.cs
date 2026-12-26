@@ -162,6 +162,10 @@ namespace Captura.Loc
         string WebCamView { get; }
         string Website { get; }
         string Window { get; }
+        string BackgroundWindowCapture { get; }
+        string BackgroundWindowHint { get; }
+        string BackgroundWindowFailed { get; }
+        string TraditionalWindowHint { get; }
         string WindowScreenShotTransparency { get; }
         string Yes { get; }
 
